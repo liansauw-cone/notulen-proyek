@@ -1,0 +1,64 @@
+NOTULEN SUARA PROYEK – PANDUAN PWA DAN APK
+==========================================
+
+Isi folder:
+  index.html        aplikasinya
+  manifest.json     nama, warna, dan ikon aplikasi
+  sw.js             agar aplikasi bisa dibuka tanpa internet
+  icons/            ikon aplikasi
+  .nojekyll         file kosong, biarkan saja (perlu untuk GitHub Pages)
+
+
+BEDA VERSI APK DENGAN VERSI DI APLIKASI CLAUDE
+----------------------------------------------
+- Rekam: memakai pengenal suara Google bawaan Chrome (bahasa Indonesia).
+  Butuh internet. Layar dijaga tetap menyala selama merekam.
+- Ringkasan AI, pilih salah satu:
+  a) Gratis: tekan "Salin perintah", tempel di aplikasi Claude, kirim,
+     lalu salin jawaban Claude dan tempel kembali di aplikasi, tekan "Proses".
+  b) Otomatis: isi kunci API Claude di tab Hasil
+     (bagian "Atau otomatis dengan kunci API"). Biaya dihitung per pemakaian
+     di console.anthropic.com. Kunci hanya disimpan di HP.
+- Arsip tersimpan di HP itu saja, terpisah dari arsip di aplikasi Claude.
+
+
+LANGKAH 1 – UNGGAH KE GITHUB PAGES
+----------------------------------
+1. Di github.com, buat repository baru (Public) bernama: notulen-proyek
+2. "Add file" > "Upload files". Unggah SEMUA isi folder ini, termasuk
+   folder icons, langsung di halaman utama repo.
+   Kalau .nojekyll tidak ikut terunggah: "Add file" > "Create new file",
+   beri nama .nojekyll, biarkan kosong, lalu Commit.
+3. Settings > Pages > "Deploy from a branch", Branch: main, folder: / (root),
+   lalu Save.
+4. Tunggu 1–2 menit, lalu buka:
+   https://USERNAME.github.io/notulen-proyek/
+5. Coba tombol rekam kuning di Chrome HP. Izinkan mikrofon saat ditanya.
+
+
+LANGKAH 2 – BUAT APK DI PWABUILDER
+----------------------------------
+1. Buka https://www.pwabuilder.com
+2. Tempel https://USERNAME.github.io/notulen-proyek/ lalu klik Start.
+3. Klik "Package for stores" > Android > "Generate Package".
+   Package ID, misalnya: io.github.USERNAME.notulenproyek
+4. Unduh zip-nya. Pasang file .apk di HP.
+   SIMPAN signing.keystore dan signing-key-info.txt untuk pembaruan nanti.
+5. Saat pertama merekam di APK, izinkan akses mikrofon.
+
+
+LANGKAH 3 – MENGHILANGKAN BILAH ALAMAT (disarankan)
+---------------------------------------------------
+Tambahkan isi assetlinks.json dari PWABuilder ke file:
+  https://USERNAME.github.io/.well-known/assetlinks.json
+(di repository USERNAME.github.io, sama seperti untuk Foto Sketsa Proyek).
+Kalau file itu sudah berisi data aplikasi lain, JANGAN ditimpa: tempel
+bagian { ... } yang baru di dalam tanda [ ] yang sudah ada, dipisah koma.
+Lalu pasang ulang APK-nya.
+
+
+MEMPERBARUI APLIKASI
+--------------------
+Ganti index.html di GitHub, lalu di sw.js ubah 'notulen-proyek-v1'
+menjadi 'notulen-proyek-v2' (naikkan angkanya setiap pembaruan).
+APK tidak perlu dibuat ulang.
